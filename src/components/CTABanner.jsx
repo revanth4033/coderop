@@ -1,55 +1,60 @@
 import { useInView } from '../hooks/useInView';
 
+const Logo = () => (
+  <svg width="22" height="21" viewBox="0 0 48 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#ffffff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z"/>
+  </svg>
+);
+
 export default function CTABanner() {
   const [ref, inView] = useInView();
   return (
-    <section id="contact" style={{
-      background: 'linear-gradient(135deg, #0d1a26 0%, #1B3A5C 60%, #12243a 100%)',
-      padding: '120px 0',
-      position: 'relative',
-      overflow: 'hidden',
-    }}>
-      <div className="pattern-grid-dark" style={{ position: 'absolute', inset: 0, opacity: 0.5, pointerEvents: 'none' }} />
-      <div style={{ position: 'absolute', top: '-150px', left: '20%', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(30,114,184,0.20) 0%, transparent 65%)', borderRadius: '50%', pointerEvents: 'none', filter: 'blur(50px)' }} />
-      <div style={{ position: 'absolute', bottom: '-120px', right: '15%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(30,114,184,0.14) 0%, transparent 65%)', borderRadius: '50%', pointerEvents: 'none', filter: 'blur(40px)' }} />
+    <section id="contact" style={{ background: '#ffffff', padding: '120px 0 100px', position: 'relative', overflow: 'hidden' }}>
 
-      <div ref={ref} style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 40px', position: 'relative', zIndex: 1 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '72px', alignItems: 'center' }} className="cta-grid">
+      {/* Big soft arc ring emanating from the top */}
+      <div style={{
+        position: 'absolute', top: '-1180px', left: '50%', transform: 'translateX(-50%)',
+        width: '1600px', height: '1600px', borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(71,191,255,0) 58%, rgba(71,191,255,0.16) 70%, rgba(71,191,255,0.04) 78%, transparent 84%)',
+        pointerEvents: 'none',
+      }} />
 
-          {/* Left: Headline */}
-          <div className={`reveal-left ${inView ? 'visible' : ''}`}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(30,114,184,0.9)', marginBottom: '24px', padding: '5px 12px', borderRadius: '100px', background: 'rgba(30,114,184,0.15)', border: '1px solid rgba(30,114,184,0.30)' }}>
-              <span style={{ display: 'inline-block', width: '5px', height: '5px', borderRadius: '50%', background: 'var(--brand-blue)', flexShrink: 0 }} className="animate-pulse" />
-              Let's Work Together
+      <div ref={ref} style={{ maxWidth: '720px', margin: '0 auto', padding: '0 40px', position: 'relative', textAlign: 'center' }}>
+
+        {/* Orbiting logo badge */}
+        <div className={`reveal ${inView ? 'visible' : ''}`} style={{ display: 'flex', justifyContent: 'center', marginBottom: '40px' }}>
+          <div style={{ position: 'relative', width: '120px', height: '120px' }}>
+            {/* Orbit ring */}
+            <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '1px solid rgba(13,5,30,0.10)' }} />
+            {/* Orbit dots */}
+            <div style={{ position: 'absolute', left: '-3px', top: '50%', transform: 'translateY(-50%)', width: '7px', height: '7px', borderRadius: '50%', background: 'var(--brand-blue)' }} />
+            <div style={{ position: 'absolute', right: '-3px', top: '50%', transform: 'translateY(-50%)', width: '7px', height: '7px', borderRadius: '50%', background: 'var(--brand-blue)' }} />
+            {/* Center logo */}
+            <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '56px', height: '56px', borderRadius: '50%', background: 'var(--brand-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 6px 20px rgba(30,114,184,0.30)' }}>
+              <Logo />
             </div>
-            <h2 className="headline" style={{ fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)', color: '#ffffff', marginBottom: '18px' }}>
-              Ready to build{' '}
-              <span style={{ color: 'var(--brand-blue-soft)' }}>something great?</span>
-            </h2>
-            <p style={{ color: 'rgba(255,255,255,0.48)', fontSize: '16px', lineHeight: 1.8, maxWidth: '480px' }}>Talk to our experts — no commitment required. We'll understand your needs and propose exactly the right solution.</p>
-          </div>
-
-          {/* Right: Actions */}
-          <div className={`reveal-right ${inView ? 'visible' : ''} delay-2`} style={{ display: 'flex', flexDirection: 'column', gap: '12px', minWidth: '240px' }}>
-            <a href="mailto:info@coderepoz.com" className="btn-primary" style={{ justifyContent: 'center', padding: '15px 32px', fontSize: '15px', background: 'var(--brand-blue)' }}>
-              Request a Quote
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="tel:+16786536513" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '13px 24px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.65)', textDecoration: 'none', fontSize: '14px', fontWeight: 500, transition: 'background 0.2s, color 0.2s, border-color 0.2s' }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(30,114,184,0.20)'; e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.borderColor = 'rgba(30,114,184,0.40)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'rgba(255,255,255,0.65)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'; }}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2z"/></svg>
-              +1-678-653-6513
-            </a>
-            <a href="mailto:info@coderepoz.com" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgba(255,255,255,0.28)', textDecoration: 'none', textAlign: 'center', transition: 'color 0.2s' }}
-              onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.60)'}
-              onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.28)'}>
-              info@coderepoz.com
-            </a>
           </div>
         </div>
+
+        {/* Headline */}
+        <h2 className={`headline reveal ${inView ? 'visible' : ''} delay-1`} style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', color: 'var(--text)', marginBottom: '18px', lineHeight: 1.1 }}>
+          Ready to build<br />
+          <span style={{ color: 'var(--brand-blue)', fontStyle: 'italic' }}>something great?</span>
+        </h2>
+
+        {/* Subtitle */}
+        <p className={`reveal ${inView ? 'visible' : ''} delay-2`} style={{ fontSize: '16px', color: 'var(--text-muted)', lineHeight: 1.75, maxWidth: '480px', margin: '0 auto 36px' }}>
+          Talk to our experts — no commitment required. We'll understand your needs and propose exactly the right solution.
+        </p>
+
+        {/* CTA button */}
+        <div className={`reveal ${inView ? 'visible' : ''} delay-3`} style={{ display: 'flex', justifyContent: 'center' }}>
+          <a href="mailto:info@coderepoz.com" className="btn-primary" style={{ padding: '15px 32px', fontSize: '15px' }}>
+            Request a Quote
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
       </div>
-      <style>{"@media (max-width: 768px) { .cta-grid { grid-template-columns: 1fr !important; gap: 48px !important; } }"}</style>
     </section>
   );
 }

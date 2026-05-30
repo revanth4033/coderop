@@ -4,94 +4,47 @@ const Logo = () => (
   </svg>
 );
 
+const columns = [
+  { title: 'Company', links: ['Who We Are', 'Why CodeRepo', 'Client Stories', 'Blog & Insights', 'Careers'] },
+  { title: 'Services', links: ['Direct Hire', 'Contract Staffing', 'Managed IT', 'Cloud Services', 'Cybersecurity'] },
+  { title: 'Support', links: ['Contact Us', 'Request a Quote', 'Request Talent', 'Help Center', 'IT Support'] },
+  { title: 'Follow us at', links: ['LinkedIn', 'Facebook', 'Twitter', 'Instagram', 'YouTube'] },
+];
+
 export default function Footer() {
-  const talentLinks  = ['Direct Hire Staffing', 'Contract Staffing', 'Contract-to-Hire'];
-  const techLinks    = ['Managed IT Services', 'Cloud Services', 'Cybersecurity', 'IT Consulting', 'Software Dev'];
-  const companyLinks = ['Who We Are', 'Why CodeRepo', 'Client Stories', 'Blog & Insights', 'Jobs'];
-
-  const linkStyle = { fontSize: '13px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none', display: 'block', padding: '5px 0', transition: 'color 0.2s' };
-
+  const linkStyle = { fontSize: '14px', color: 'var(--text-muted)', textDecoration: 'none', display: 'block', padding: '7px 0', transition: 'color 0.2s' };
   return (
-    <footer style={{ background: 'var(--bg-dark)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '72px 40px 44px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: '52px', marginBottom: '56px' }} className="footer-grid">
+    <footer style={{ background: '#ffffff', borderTop: '1px solid var(--border)' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '64px 40px 40px' }}>
 
-          {/* Brand column */}
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '18px' }}>
-              <Logo />
-              <span style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '17px', color: '#ffffff', letterSpacing: '-0.02em' }}>
-                <span style={{ color: 'var(--brand-blue)' }}>Code</span><span style={{ color: '#ffffff' }}>Repo</span>
-              </span>
-            </div>
-            <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.35)', lineHeight: 1.85, maxWidth: '260px', marginBottom: '28px' }}>Global technology and talent solutions firm. Delivering impactful results across the US, UK, and India.</p>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              {[
-                { label: 'LinkedIn', href: 'https://linkedin.com/company/coderepo-llc', icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> },
-                { label: 'Facebook', href: 'https://facebook.com/CodeRepoLLC', icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg> },
-              ].map(s => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-                  style={{ width: '36px', height: '36px', border: '1px solid rgba(255,255,255,0.10)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.35)', transition: 'all 0.2s' }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(126,20,255,0.5)'; e.currentTarget.style.color = 'var(--brand-blue-soft)'; e.currentTarget.style.background = 'rgba(126,20,255,0.08)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.10)'; e.currentTarget.style.color = 'rgba(255,255,255,0.35)'; e.currentTarget.style.background = 'transparent'; }}>
-                  {s.icon}
-                </a>
+        {/* Columns */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '40px', marginBottom: '56px' }} className="footer-grid">
+          {columns.map(col => (
+            <div key={col.title}>
+              <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text)', marginBottom: '18px', letterSpacing: '-0.01em' }}>{col.title}</div>
+              {col.links.map(l => (
+                <a key={l} href="#" style={linkStyle}
+                  onMouseEnter={e => e.currentTarget.style.color = 'var(--brand-blue)'}
+                  onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}>{l}</a>
               ))}
             </div>
-          </div>
-
-          {/* Company */}
-          <div>
-            <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: '18px', fontFamily: 'var(--font-mono)' }}>Company</div>
-            {companyLinks.map(l => (
-              <a key={l} href="#" style={linkStyle}
-                onMouseEnter={e => e.target.style.color = '#ffffff'}
-                onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.35)'}>{l}</a>
-            ))}
-          </div>
-
-          {/* Services */}
-          <div>
-            <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: '18px', fontFamily: 'var(--font-mono)' }}>Talent</div>
-            {talentLinks.map(l => (
-              <a key={l} href="#" style={linkStyle}
-                onMouseEnter={e => e.target.style.color = '#ffffff'}
-                onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.35)'}>{l}</a>
-            ))}
-            <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: '18px', marginTop: '28px', fontFamily: 'var(--font-mono)' }}>IT Services</div>
-            {techLinks.map(l => (
-              <a key={l} href="#" style={linkStyle}
-                onMouseEnter={e => e.target.style.color = '#ffffff'}
-                onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.35)'}>{l}</a>
-            ))}
-          </div>
-
-          {/* Contact */}
-          <div>
-            <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: '18px', fontFamily: 'var(--font-mono)' }}>Contact</div>
-            <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.35)', lineHeight: 2 }}>
-              <div style={{ marginBottom: '14px' }}>106 Colony Park Dr Suite #100B,<br />Cumming, GA 30040, USA</div>
-              <a href="tel:+16786536513" style={{ display: 'block', color: 'rgba(255,255,255,0.35)', textDecoration: 'none', marginBottom: '3px', transition: 'color 0.2s' }}
-                onMouseEnter={e => e.target.style.color = 'var(--brand-blue-soft)'}
-                onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.35)'}>+1-678-653-6513</a>
-              <a href="tel:+918008882087" style={{ display: 'block', color: 'rgba(255,255,255,0.35)', textDecoration: 'none', marginBottom: '16px', transition: 'color 0.2s' }}
-                onMouseEnter={e => e.target.style.color = 'var(--brand-blue-soft)'}
-                onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.35)'}>+91-8008882087</a>
-              <a href="mailto:info@coderepoz.com" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--brand-blue-soft)', textDecoration: 'none', transition: 'color 0.2s' }}
-                onMouseEnter={e => e.target.style.color = '#ffffff'}
-                onMouseLeave={e => e.target.style.color = 'var(--brand-blue-soft)'}>info@coderepoz.com</a>
-            </div>
-          </div>
+          ))}
         </div>
 
         {/* Bottom bar */}
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgba(255,255,255,0.20)' }}>© 2025 CodeRepo LLC. All Rights Reserved.</span>
+        <div style={{ borderTop: '1px solid var(--border)', paddingTop: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <Logo />
+            <span style={{ fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '16px', color: 'var(--text)', letterSpacing: '-0.02em' }}>
+              <span style={{ color: 'var(--brand-blue)' }}>Code</span><span style={{ color: 'var(--brand-navy)' }}>Repo</span>
+            </span>
+          </div>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-subtle)' }}>© 2026 CodeRepo LLC. All Rights Reserved.</span>
           <div style={{ display: 'flex', gap: '24px' }}>
             {['Privacy Policy', 'Terms of Service'].map(l => (
-              <a key={l} href="#" style={{ fontSize: '11px', color: 'rgba(255,255,255,0.20)', textDecoration: 'none', transition: 'color 0.2s' }}
-                onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.55)'}
-                onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.20)'}>{l}</a>
+              <a key={l} href="#" style={{ fontSize: '12px', color: 'var(--text-subtle)', textDecoration: 'none', transition: 'color 0.2s' }}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--brand-blue)'}
+                onMouseLeave={e => e.currentTarget.style.color = 'var(--text-subtle)'}>{l}</a>
             ))}
           </div>
         </div>

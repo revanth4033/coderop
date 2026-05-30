@@ -50,8 +50,8 @@ export default function Hero() {
             color: 'var(--text)',
             letterSpacing: '-0.03em',
           }}>
-            Talent &amp; Technology —<br />
-            <span style={{ color: 'var(--brand-blue)' }}>One Trusted Partner.</span>
+            Talent &amp; Technology,<br />
+            <span style={{ color: 'var(--brand-blue)', fontStyle: 'italic' }}>One Trusted Partner.</span>
           </h1>
 
           {/* Description */}
