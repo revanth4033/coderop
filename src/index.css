@@ -1,0 +1,363 @@
+@import "tailwindcss";
+@source "./**/*.{jsx,js}";
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ── Brand colors from CodeRepo logo ─────── */
+  --brand-blue:          #1E72B8;   /* primary — from logo mark & "CodeRepo" text  */
+  --brand-blue-dark:     #165A94;   /* darker hover/depth                           */
+  --brand-blue-soft:     #2E86CC;   /* lighter variant                              */
+  --brand-blue-light:    #E8F2FB;   /* tint background                              */
+  --brand-blue-dim:      rgba(30,114,184,0.07);
+  --brand-blue-border:   rgba(30,114,184,0.20);
+  --brand-blue-glow:     rgba(30,114,184,0.24);
+
+  --brand-navy:          #1B3A5C;   /* dark navy — tagline "Repository for Innovations" */
+  --brand-navy-soft:     #254D78;
+
+  /* ── Backgrounds ──────────────────────────── */
+  --bg:       #ffffff;
+  --bg-alt:   #fafafa;
+  --bg-tint:  #f8f5ff;   /* soft violet tint for alternating sections */
+  --bg-dark:  #0d1a26;   /* dark navy — CTABanner + footer */
+  --bg-dark2: #12243a;   /* slightly lighter dark navy */
+
+  /* ── Borders ──────────────────────────────── */
+  --border:      rgba(13,5,30,0.08);
+  --border-med:  rgba(13,5,30,0.13);
+  --border-v:    rgba(30,114,184,0.20);
+
+  /* ── Text ─────────────────────────────────── */
+  --text:        #0d0b16;
+  --text-muted:  #56516e;
+  --text-subtle: #9490a8;
+  --text-light:  #c0bccc;
+
+  /* ── Fonts ────────────────────────────────── */
+  --font-serif:  'Instrument Sans', system-ui, sans-serif;
+  --font-body:   'Instrument Sans', system-ui, sans-serif;
+  --font-mono:   'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── Shadows ──────────────────────────────── */
+  --shadow-xs:  0 1px 3px rgba(13,5,30,0.05);
+  --shadow-sm:  0 2px 8px rgba(13,5,30,0.06), 0 1px 3px rgba(13,5,30,0.03);
+  --shadow-md:  0 4px 20px rgba(13,5,30,0.07), 0 1px 4px rgba(13,5,30,0.03);
+  --shadow-lg:  0 8px 40px rgba(13,5,30,0.09), 0 2px 8px rgba(13,5,30,0.04);
+  --shadow-v:   0 6px 28px rgba(30,114,184,0.18);
+  --shadow-v-lg:0 12px 48px rgba(30,114,184,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+}
+#root { width: 100%; }
+
+/* ── Typography ───────────────────────────── */
+.serif { font-family: var(--font-serif); }
+.mono  { font-family: var(--font-mono); }
+
+.headline {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.violet-text { color: var(--brand-violet); }
+.blue-text   { color: var(--brand-blue); }
+
+/* ── Eyebrow labels ───────────────────────── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+}
+.eyebrow-line {
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+/* ── Badge/pill ───────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  background: var(--brand-blue-light);
+  border: 1px solid var(--brand-blue-border);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+}
+.badge-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+/* ── Cards ────────────────────────────────── */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.card-hover {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-hover:hover {
+  border-color: var(--brand-violet-border);
+  box-shadow: var(--shadow-v);
+  transform: translateY(-3px);
+}
+
+/* ── Buttons ──────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--brand-blue);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 13px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--brand-blue-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-v);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border-med);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  color: var(--text);
+  border-color: rgba(13,5,30,0.25);
+  background: rgba(13,5,30,0.03);
+}
+
+.btn-outline-violet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--brand-violet);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: 1.5px solid var(--brand-violet-border);
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-outline-violet:hover {
+  background: var(--brand-violet-light);
+  border-color: var(--brand-violet);
+}
+
+/* ── Nav ──────────────────────────────────── */
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  letter-spacing: 0.005em;
+}
+.nav-link:hover { color: var(--text); }
+
+/* ── Service feature cards ────────────────── */
+.feature-card {
+  padding: 32px 28px;
+  border-top: 2px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+  cursor: default;
+}
+.feature-card:hover {
+  border-top-color: var(--brand-blue);
+  background: var(--brand-blue-light);
+}
+
+/* ── Step cards ───────────────────────────── */
+.step-card {
+  background: var(--bg);
+  padding: 36px 28px;
+  transition: background 0.25s, box-shadow 0.3s;
+}
+.step-card:hover {
+  background: var(--brand-blue-light);
+  box-shadow: inset 0 -3px 0 var(--brand-blue);
+}
+
+/* ── Blog cards ───────────────────────────── */
+.blog-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  cursor: pointer;
+}
+.blog-card:hover {
+  border-color: var(--brand-violet-border);
+  box-shadow: var(--shadow-v);
+  transform: translateY(-4px);
+}
+
+/* ── Office rows ──────────────────────────── */
+.office-row {
+  background: var(--bg);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: default;
+  transition: background 0.2s;
+}
+.office-row:hover { background: var(--bg-tint); }
+
+/* ── Patterns ─────────────────────────────── */
+.pattern-dots-light {
+  background-image: radial-gradient(circle, rgba(126,20,255,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.pattern-grid-light {
+  background-image:
+    linear-gradient(rgba(126,20,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126,20,255,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.pattern-grid-dark {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Avatar ───────────────────────────────── */
+.avatar-ring {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--bg);
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+/* ── Scroll reveal ────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0; transform: translateX(-28px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0; transform: translateX(28px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.delay-1 { transition-delay: 0.08s; }
+.delay-2 { transition-delay: 0.16s; }
+.delay-3 { transition-delay: 0.24s; }
+.delay-4 { transition-delay: 0.32s; }
+.delay-5 { transition-delay: 0.40s; }
+.delay-6 { transition-delay: 0.48s; }
+
+/* ── Logo scroll ──────────────────────────── */
+@keyframes scroll-logos {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes aurora-shift {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
+
+.logo-scroll   { animation: scroll-logos 35s linear infinite; }
+.animate-pulse { animation: pulse-dot 2.5s ease infinite; }
+
+/* ── Scrollbar ────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(30,114,184,0.18); border-radius: 2px; }
+
+a { transition: color 0.2s ease; }
